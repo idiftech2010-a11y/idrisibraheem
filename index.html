@@ -26,7 +26,8 @@ header.top{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-in
 .brand{font:400 24px var(--serif);text-decoration:none;letter-spacing:.01em}.brand b{color:var(--brass);font-weight:400}
 nav{display:flex;gap:4px;align-items:center;margin-left:auto}
 .brand img{display:block;width:auto;max-width:min(180px,40vw);height:auto;max-height:42px;object-fit:contain}
-nav a,.mbtn{padding:8px 12px;border-radius:99px;text-decoration:none;font-size:14.5px;color:var(--mut);transition:color .2s,background .2s,transform .2s;border:1px solid transparent}
+nav a,.mbtn{padding:8px 12px;border-radius:99px;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--mut);transition:color .2s,background .2s,transform .2s;border:1px solid transparent}
+:root:not([data-theme="light"]) nav a:not(.cta),:root:not([data-theme="light"]) .mbtn{color:#fff}
 nav a:hover,nav a.on{color:var(--ink);background:var(--hover)}nav a.on{box-shadow:inset 0 -2px 0 var(--brass)}
 nav a.cta{background:var(--brass);color:var(--button-ink);font-weight:700}
 .mbtn{display:none;background:none;border:1px solid var(--ln);color:var(--ink);cursor:pointer}
@@ -64,6 +65,18 @@ h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-right:.
 .scan{position:absolute;left:0;right:0;height:2px;background:var(--sig);box-shadow:0 0 18px 4px var(--sig);animation:scan 5s 2s ease-in-out infinite;opacity:.0}
 @keyframes scan{0%{top:0;opacity:.7}50%{top:100%;opacity:.7}51%,100%{opacity:0}}
 .sec{padding:84px 0;border-top:1px solid var(--ln)}
+.hero-tools{position:absolute;top:16px;right:max(20px,calc((100% - 1120px)/2));z-index:3;display:grid;grid-template-columns:minmax(190px,auto) minmax(0,1fr);gap:18px;align-items:center;width:min(650px,calc(100% - 40px));margin:0}
+.hero-clock{border-right:1px solid var(--ln);padding-right:16px}
+.hero-clock time{font-variant-numeric:tabular-nums}
+.hero-time{display:block;font:500 27px/1.1 var(--sans);letter-spacing:.035em;color:var(--ink);margin-bottom:8px}
+.hero-dates{display:grid;gap:3px;color:var(--mut);font-size:10px;line-height:1.35}
+.hero-dates span{display:flex;align-items:baseline;gap:8px}
+.hero-dates b{display:inline-block;flex:none;width:61px;color:var(--brass);font-size:9px;letter-spacing:.07em;text-transform:uppercase}
+.hero-quote-tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--sig)}
+.hero-quote{font:italic 400 17px/1.3 var(--serif);color:var(--copy);margin:4px 0 0;transition:opacity .25s ease}
+.hero-quote.changing{opacity:.25}
+@media(max-width:860px){.hero-tools{right:20px;width:min(620px,calc(100% - 40px))}.hero-g{padding-top:144px}}
+@media(max-width:520px){.hero-tools{grid-template-columns:1fr;gap:10px;text-align:right}.hero-clock{border-right:0;border-bottom:1px solid var(--ln);padding:0 0 9px}.hero-dates span{justify-content:flex-end}.hero-time{font-size:24px}.hero-quote{font-size:16px}}
 .pg{padding:56px 0 96px}.ph{margin-bottom:40px;max-width:70ch}.ph h2{font-size:clamp(38px,5.5vw,68px)}.ph p{color:var(--mut);font-size:18px;margin:14px 0 0}
 .sec h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:22px}
 .prose p{max-width:68ch;font-size:17.5px;color:var(--copy);margin:0 0 1em}
@@ -177,9 +190,132 @@ return `<div class="idg"><svg viewBox="0 0 800 540" role="group" aria-label="Sch
 <div class="plist">${L.map(p=>p.url?`<a href="${e(p.url)}" target="_blank" rel="noopener"><b>${e(p.label)}</b><span>${e(p.value)}</span></a>`:`<button data-a="cp" data-t="${e(p.value)}"><b>${e(p.label)}</b><span>${e(p.value)} (select to copy)</span></button>`).join("")}</div>`}
 const pg=(t,s,b)=>`<section class="wrap pg"><header class="ph"><h2>${e(t)}</h2><p>${e(s)}</p></header>${b}</section>`;
 const paras=a=>(a||[]).map(x=>`<p>${e(x)}</p>`).join(""),li=a=>(a||[]).map(x=>`<li>${e(x)}</li>`).join("");
+const QUOTES=[
+ "Technology matters most when it helps people do meaningful work.",
+ "Good tools make difficult work clearer, not people less curious.",
+ "Build technology around human needs, not the other way around.",
+ "A useful interface makes the next step easier to understand.",
+ "Simple design is often the result of deep thinking.",
+ "Progress begins when we ask who a new tool will serve.",
+ "The best systems leave room for people to learn and adapt.",
+ "Innovation is useful when it solves a real problem.",
+ "A thoughtful prototype can teach more than a perfect presentation.",
+ "Small improvements can make everyday technology more humane.",
+ "Digital access opens doors when it is reliable and inclusive.",
+ "Strong technology is designed for ordinary days and unexpected ones.",
+ "Curiosity turns a new device into an opportunity to learn.",
+ "A well-designed tool respects the attention of its users.",
+ "The future is shaped by the choices we make while building.",
+ "Better questions often lead to better products.",
+ "Technology should expand what people can do together.",
+ "Useful automation gives people more time for careful judgment.",
+ "A system is only as helpful as the problem it solves.",
+ "Keep the human purpose visible in every technical decision.",
+ "Cybersecurity begins with noticing what deserves protection.",
+ "Prepared teams respond better than hurried teams.",
+ "Security grows stronger through clear, repeatable habits.",
+ "Every account deserves a unique key and careful attention.",
+ "A moment spent checking a message can prevent a costly mistake.",
+ "Protecting data is part of respecting the people behind it.",
+ "Good security makes the safe choice easier to make.",
+ "Updates are small acts of care for connected systems.",
+ "A backup is a promise to your future self.",
+ "Practice turns an incident plan into a useful response.",
+ "Strong passwords work best with another layer of defense.",
+ "Report a suspicious event early; clarity helps everyone respond.",
+ "Trust is valuable, so verify unexpected requests.",
+ "Security is a shared responsibility, not a single department.",
+ "Learn from near misses before they become incidents.",
+ "A calm response starts with preparation done in advance.",
+ "Protect access carefully and review it regularly.",
+ "Resilience comes from preparation, teamwork, and clear thinking.",
+ "Privacy deserves attention at every stage of a project.",
+ "A safer system is built one thoughtful decision at a time.",
+ "Good teaching connects useful ideas with practical experience.",
+ "Learning grows when questions are welcomed.",
+ "A classroom is a place to practice thinking, not just recall.",
+ "Make room for learners to test ideas and learn from results.",
+ "Feedback is most useful when it points toward a next step.",
+ "A clear example can make an abstract idea feel reachable.",
+ "Teach the reasoning behind a tool, not only its buttons.",
+ "Confidence grows through practice that is challenging and supported.",
+ "Learning technology works best when it deepens human connection.",
+ "Every learner brings a different path to the same question.",
+ "Curiosity makes a strong starting point for any course.",
+ "The goal of education is capability that lasts beyond class.",
+ "Invite learners to build, question, revise, and explain.",
+ "A supportive learning space makes room for useful mistakes.",
+ "Good academic tools help ideas travel between theory and practice.",
+ "Learning is active when students can explore and create.",
+ "Accessible lessons benefit the whole learning community.",
+ "Teaching is a chance to make complex ideas approachable.",
+ "A small discovery can spark a lifetime of questions.",
+ "Knowledge grows when learners share what they understand.",
+ "Research starts by turning uncertainty into a clear question.",
+ "Careful evidence gives strong ideas a sturdy foundation.",
+ "A useful study can change how we frame the next question.",
+ "Let the data inform the story, not replace the reasoning.",
+ "Good research is patient with complexity.",
+ "A transparent method makes a finding easier to trust.",
+ "Test assumptions before building conclusions around them.",
+ "Each result is a step in a longer conversation.",
+ "Research becomes stronger when others can examine the work.",
+ "The limits of a study are part of its contribution.",
+ "Measure what matters, and explain why it matters.",
+ "Unexpected results can point toward better questions.",
+ "Clear notes today make careful analysis possible tomorrow.",
+ "Evidence and imagination work well when they challenge each other.",
+ "Research advances through curiosity, care, and honest review.",
+ "Every model reflects choices that deserve to be understood.",
+ "Responsible research considers who may be affected by its findings.",
+ "Good questions help separate what we know from what we assume.",
+ "Learning begins when certainty makes room for curiosity.",
+ "Practice turns a difficult concept into a familiar tool.",
+ "Progress is built from lessons gathered along the way.",
+ "Stay curious enough to change your mind.",
+ "A patient learner can make steady progress through hard problems.",
+ "Understanding grows when we explain an idea in our own words.",
+ "Mistakes are information when we take time to learn from them.",
+ "One thoughtful question can open a new direction.",
+ "Skills deepen when practice meets reflection.",
+ "Keep learning beyond the moment a task is complete.",
+ "Small steps count when they move you toward understanding.",
+ "Share what you learn; teaching strengthens the lesson.",
+ "A new perspective can make a familiar challenge look different.",
+ "Consistency turns good intentions into useful skills.",
+ "Curiosity helps us find the next thing worth learning.",
+ "Take time to understand the problem before reaching for an answer.",
+ "A patient explanation can make knowledge easier to share.",
+ "Learning is progress, even when the path changes.",
+ "The most useful question may be the one we have not asked.",
+ "Artificial intelligence is strongest when people can question its output.",
+ "A model's confidence is not the same as reliable evidence.",
+ "Responsible AI begins with clear goals and careful evaluation.",
+ "Use automation to support judgment, not to hide decisions.",
+ "Good data practices are part of good AI design.",
+ "Explainable systems invite people to inspect how results are formed.",
+ "Test intelligent systems with the people and settings they will serve.",
+ "AI can assist a decision; accountability still belongs to people.",
+ "Fair systems require attention to the data and the outcomes.",
+ "Measure an AI tool by the value it creates for people.",
+ "Reliable networks are built on planning and steady maintenance.",
+ "Documented systems are easier to understand and improve.",
+ "Every component has a role in the reliability of the whole.",
+ "Good engineering balances performance, safety, and clarity.",
+ "Plan for failure so recovery can be deliberate.",
+ "A well-maintained system gives teams room to focus.",
+ "Observability helps turn a confusing outage into useful evidence.",
+ "Build for change, and make the important parts understandable.",
+ "The strongest infrastructure is supported by people who know it.",
+ "Thoughtful engineering makes dependable work repeatable."
+];
+let quoteIndex=0,clockTimer=0,quoteTimer=0,quoteFadeTimer=0;
+function updateQuoteCard(advance=true){const text=$("#quote-text");if(!text)return;if(advance)quoteIndex=(quoteIndex+1)%QUOTES.length;clearTimeout(quoteFadeTimer);text.classList.add("changing");quoteFadeTimer=setTimeout(()=>{if(!text.isConnected)return;text.textContent=`“${QUOTES[quoteIndex]}”`;text.classList.remove("changing")},180)}
+function updateClock(){const now=new Date(),time=$("#clock-time"),gregorian=$("#gregorian-date"),hijri=$("#hijri-date");if(!time||!gregorian||!hijri)return;time.textContent=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(now);gregorian.textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);hijri.textContent=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now)}
+const heroTools=()=>`<div class="hero-tools"><div class="hero-clock" aria-label="Local time and dates"><time class="hero-time" id="clock-time" aria-live="off">--:--:--</time><div class="hero-dates"><span><b>Gregorian</b><time id="gregorian-date"></time></span><span><b>Hijri</b><time id="hijri-date"></time></span></div></div><div aria-label="Rotating quote"><span class="hero-quote-tag">A thought to take with you</span><p class="hero-quote" id="quote-text" aria-live="polite">“${e(QUOTES[quoteIndex])}”</p></div></div>`;
 const V={
 home(){const p=P(),nc=D.teaching.categories.reduce((s,c)=>s+c.courses.length,0);
-return `<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hero-g"><div><p class="kick">${e(p.badge)}</p><h1>${p.name.split(" ").map((w,i)=>`<span class="w"><i style="--d:${i}">${e(w)}</i></span>`).join(" ")}</h1><p class="ttl">${e(p.title)}</p><p class="aff">${e(p.affiliation)}</p><div class="acts"><a class="btn pri" href="#consult">Book a consultation</a><a class="btn" href="#research">Read the research</a></div></div><figure class="arch"><img src="${PHOTO}" alt="Portrait of ${e(p.name)}"><i class="scan"></i></figure></div></section>
+return `<section class="hero"><canvas id="net" aria-hidden="true"></canvas>${heroTools()}<div class="wrap hero-g"><div><p class="kick">${e(p.badge)}</p><h1>${p.name.split(" ").map((w,i)=>`<span class="w"><i style="--d:${i}">${e(w)}</i></span>`).join(" ")}</h1><p class="ttl">${e(p.title)}</p><p class="aff">${e(p.affiliation)}</p><div class="acts"><a class="btn pri" href="#consult">Book a consultation</a><a class="btn" href="#research">Read the research</a></div></div><figure class="arch"><img src="${PHOTO}" alt="Portrait of ${e(p.name)}"><i class="scan"></i></figure></div></section>
 <section class="sec"><div class="wrap g2"><div class="prose"><h2>Welcome</h2>${paras(D.bios.homeBioParagraphs)}</div><div class="card"><h3>At a glance</h3><ul>${li(D.bios.quickFacts.slice(2,5))}</ul></div></div><div class="wrap"><div class="stats"><div><b>15+</b><span>years across industry and academia</span></div><div><b>${D.publications.items.length}</b><span>publications and talks</span></div><div><b>${nc}</b><span>courses taught</span></div><div><b>45+</b><span>diploma projects supervised</span></div></div></div></section>
 <section class="sec"><div class="wrap"><h2>${e(D.company.name)}</h2><p class="prose" style="color:var(--mut);max-width:60ch">${e(D.company.tagline)}</p><ul class="chips" style="margin-top:20px">${D.biz.map(x=>`<li><a href="#${ss(x.title)}" style="text-decoration:none">${e(x.title)}</a></li>`).join("")}</ul></div></section>
 <section class="sec"><div class="wrap"><h2>Scholarly identity</h2><p class="prose" style="color:var(--mut);max-width:60ch">Every verified profile and researcher ID, connected in one place.</p>${idSvg()}</div></section>`},
@@ -243,7 +379,7 @@ function bgnet(){cancelAnimationFrame(net);const c=$("#net");if(!c)return;const 
 const f=()=>{const style=getComputedStyle(document.documentElement),node=style.getPropertyValue("--network-node").trim(),edge=style.getPropertyValue("--network-edge").trim();x.clearRect(0,0,w,h);a.forEach((p,i)=>{if(!mv){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}x.fillStyle=`rgba(${node},.8)`;x.beginPath();x.arc(p.x,p.y,1.6*d,0,7);x.fill();for(let j=i+1;j<N;j++){const q=a[j],dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd<150*d){x.strokeStyle=`rgba(${edge},${.28*(1-dd/(150*d))})`;x.lineWidth=d;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});if(!mv)net=requestAnimationFrame(f)};f()}
 let last="";function render(){const r=location.hash.slice(1)||"home",v=()=>view(r);
 const go=()=>{$("#app").innerHTML=v();nav();const currentYear=new Date().getFullYear();
-$("#fl").textContent=`© ${currentYear} ${P().name} · Developed by Idolans Info-Tech Ltd.`;scrollTo(0,0);document.title=P().name+" | "+(r=="home"?"Cybersecurity & AI Research":r[0].toUpperCase()+r.slice(1));if(r=="home")bgnet();else cancelAnimationFrame(net);$("#nav").classList.remove("open")};
+$("#fl").textContent=`© ${currentYear} ${P().name} · Developed by Idolans Info-Tech Ltd.`;scrollTo(0,0);document.title=P().name+" | "+(r=="home"?"Cybersecurity & AI Research":r[0].toUpperCase()+r.slice(1));clearInterval(clockTimer);clearInterval(quoteTimer);clearTimeout(quoteFadeTimer);if(r=="home"){bgnet();updateClock();updateQuoteCard(false);clockTimer=setInterval(updateClock,1000);quoteTimer=setInterval(updateQuoteCard,9000)}else{cancelAnimationFrame(net)}$("#nav").classList.remove("open")};
 if(last&&last!=r&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const c=$("#cut");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(go,350)}else go();last=r}
 const view=r=>V[r]?V[r]():D.biz.some(q=>ss(q.title)==r)?V.svcPage(r):V.custom(r);const re=()=>{const y=scrollY;$("#app").innerHTML=view(location.hash.slice(1)||"home");nav();scrollTo(0,y)};
 addEventListener("hashchange",render);
